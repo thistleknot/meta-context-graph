@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meta-context-graph"
+version = "0.1.0"
+description = "Institutional memory layer for AI agents — context graphs that compound over time"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "rich>=13.0",
+    "click>=8.1",
+]
+
+# Install the provider(s) you use
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40.0"]
+openai    = ["openai>=1.30.0"]          # also covers Copilot proxy at localhost:8069
+pdf       = ["pypdf>=4.0.0"]            # PDF ingestion support
+all       = [
+    "anthropic>=0.40.0",
+    "openai>=1.30.0",
+    "pypdf>=4.0.0",
+]
+
+[project.scripts]
+mcg = "mcg.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcg*"]
+
+# ── Quick-start examples ────────────────────────────────────────────────────
+#
+# Anthropic (default):
+#   pip install -e ".[anthropic]"
+#   export ANTHROPIC_API_KEY=sk-ant-...
+#   mcg process contract.pdf --domain legal
+#
+# GitHub Copilot proxy (see copilot-proxy.md.instructions.md for setup):
+#   npm install -g @hazeruno/copilot-proxy && copilot-proxy   # runs on :8069
+#   pip install -e ".[openai]"
+#   export MCG_LLM_PROVIDER=openai
+#   export MCG_BASE_URL=http://127.0.0.1:8069/v1
+#   export MCG_MODEL=gpt-4.1
+#   export MCG_API_KEY=dummy-key
+#   mcg process contract.pdf --domain legal
