@@ -2,6 +2,8 @@
 
 > *It's the difference between your AI starting every project as an intern and starting every project as someone who's already done it ten times.*
 
+Inspired by **[Meta Knowledge Graphs (Context Graphs)](https://medium.com/@firattekiner/meta-knowledge-graphs-31e5aa4f35c8)** by [Firat Tekiner](https://medium.com/@firattekiner).
+
 ---
 
 ## The Problem
@@ -250,3 +252,9 @@ Project 10: Agent + 9 projects memory  → hours
 Every correction improves future extractions. Every successful schema becomes a starting point. Every captured rule is one less thing the next agent — or the next team member — has to figure out.
 
 *The best time to start capturing decisions was your first project. The second best time is now.*
+
+---
+
+## Acknowledgements
+
+This project is an implementation of the architecture described in **[Meta Knowledge Graphs (Context Graphs)](https://medium.com/@firattekiner/meta-knowledge-graphs-31e5aa4f35c8)** by [Firat Tekiner](https://medium.com/@firattekiner). The closing line above is his. The core ideas — layered context, decision traces, tribal knowledge extraction from correction deltas — all originate from that article.
